@@ -102,7 +102,7 @@ final class Hub {
         y.set(f.path,value);try{y.save(new File(a.getDataFolder(),f.file+".yml"));}catch(IOException ex){y.set(f.path,old);throw new IllegalArgumentException(ex.toString());}
         a.audit(p,f.path+" = "+value);
     }
-    final List<String> shortcuts=List.of("menu","profile","settings","orders","ah","shop","sell","events","notifications","top","clan","region","admin","mod","titles","donate");
+    final List<String> shortcuts=List.of("menu","profile","settings","orders","ah","shop","sell","events","notifications","top","clan","region","admin","mod","titles","donate","ni");
     void decorate(Player p,Panel m){
         if(m.design==null||m.editor)return;
         var section=cfg().getConfigurationSection("buttons."+m.design);if(section==null)return;
@@ -162,3 +162,4 @@ final class Hub {
         a.audit(p,"button "+path);p.closeInventory();a.say(p,"Сохранено • откройте меню заново");
     }
 }
+

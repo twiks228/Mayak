@@ -1,0 +1,448 @@
+menu:
+  syntax: 'menu'
+  ru: 'Главное меню'
+  en: 'Main menu'
+help:
+  syntax: 'help [command]'
+  ru: 'Подсказки по командам'
+  en: 'Command guide'
+lang:
+  syntax: 'lang ru/en/auto'
+  ru: 'Выбрать язык'
+  en: 'Choose language'
+profile:
+  syntax: 'profile [Steve]'
+  ru: 'Профиль игрока'
+  en: 'Player profile'
+settings:
+  syntax: 'settings'
+  ru: 'Личные настройки'
+  en: 'Personal settings'
+sidebar:
+  syntax: 'sidebar'
+  ru: 'Показать или скрыть боковую панель'
+  en: 'Toggle sidebar'
+notifications:
+  syntax: 'notifications'
+  ru: 'Прочитать уведомления'
+  en: 'Read notifications'
+theme:
+  syntax: 'theme'
+  ru: 'Оформление меню'
+  en: 'Menu theme'
+gui:
+  syntax: 'gui'
+  ru: 'Открыть меню'
+  en: 'Open menu'
+top:
+  syntax: 'top'
+  ru: 'Рейтинг игроков'
+  en: 'Player rankings'
+region:
+  syntax: 'region'
+  ru: 'Управление приватом'
+  en: 'Manage land claims'
+regioninfo:
+  syntax: 'regioninfo'
+  ru: 'Сведения о территории'
+  en: 'Land details'
+clan:
+  syntax: 'clan'
+  ru: 'Создать клан или управлять им'
+  en: 'Create or manage a clan'
+home:
+  syntax: 'home [base]'
+  ru: 'Телепорт домой'
+  en: 'Return home'
+homes:
+  syntax: 'homes'
+  ru: 'Список домов'
+  en: 'List homes'
+sethome:
+  syntax: 'sethome base'
+  ru: 'Сохранить дом'
+  en: 'Save home'
+delhome:
+  syntax: 'delhome base'
+  ru: 'Удалить дом'
+  en: 'Remove home'
+visit:
+  syntax: 'visit Steve base'
+  ru: 'Посетить доступный дом'
+  en: 'Visit a shared home'
+warp:
+  syntax: 'warp [market]'
+  ru: 'Перейти на варп'
+  en: 'Travel to a warp'
+warps:
+  syntax: 'warps'
+  ru: 'Список варпов'
+  en: 'List warps'
+setwarp:
+  syntax: 'setwarp market'
+  ru: 'Создать варп за монеты'
+  en: 'Create a paid warp'
+delwarp:
+  syntax: 'delwarp market'
+  ru: 'Удалить варп'
+  en: 'Remove warp'
+spawn:
+  syntax: 'spawn'
+  ru: 'На спавн'
+  en: 'Go to spawn'
+back:
+  syntax: 'back'
+  ru: 'На предыдущую позицию'
+  en: 'Return to previous location'
+rtp:
+  syntax: 'rtp'
+  ru: 'Случайная телепортация'
+  en: 'Random teleport'
+tpa:
+  syntax: 'tpa Steve'
+  ru: 'Попросить телепорт к игроку'
+  en: 'Request to visit a player'
+tpahere:
+  syntax: 'tpahere Steve'
+  ru: 'Пригласить игрока к себе'
+  en: 'Ask a player to come here'
+tpaccept:
+  syntax: 'tpaccept'
+  ru: 'Принять запрос'
+  en: 'Accept teleport'
+tpdeny:
+  syntax: 'tpdeny'
+  ru: 'Отклонить запрос'
+  en: 'Decline teleport'
+tptoggle:
+  syntax: 'tptoggle'
+  ru: 'Переключить входящие запросы'
+  en: 'Toggle incoming requests'
+tpauto:
+  syntax: 'tpauto'
+  ru: 'Автоприём запросов друзей'
+  en: 'Toggle automatic acceptance for friends'
+tpcancel:
+  syntax: 'tpcancel'
+  ru: 'Отозвать запрос'
+  en: 'Cancel sent request'
+bal:
+  syntax: 'bal [Steve]'
+  ru: 'Узнать баланс'
+  en: 'Check balance'
+balance:
+  syntax: 'balance [Steve]'
+  ru: 'Проверить счёт'
+  en: 'View account balance'
+baltop:
+  syntax: 'baltop'
+  ru: 'Самые богатые игроки'
+  en: 'Top balances'
+pay:
+  syntax: 'pay Steve 100'
+  ru: 'Перевести монеты'
+  en: 'Send coins'
+paytoggle:
+  syntax: 'paytoggle'
+  ru: 'Переключить входящие переводы'
+  en: 'Toggle incoming payments'
+payconfirm:
+  syntax: 'payconfirm'
+  ru: 'Подтвердить перевод'
+  en: 'Confirm payment'
+transactions:
+  syntax: 'transactions'
+  ru: 'История операций'
+  en: 'Transaction history'
+bank:
+  syntax: 'bank [deposit/withdraw] [100]'
+  ru: 'Банковский счёт'
+  en: 'Manage savings'
+graph:
+  syntax: 'graph'
+  ru: 'График экономики'
+  en: 'Economy chart'
+orders:
+  syntax: 'orders'
+  ru: 'Заказы на ресурсы'
+  en: 'Resource orders'
+sell:
+  syntax: 'sell'
+  ru: 'Сдать ресурсы серверу'
+  en: 'Sell resources to server'
+shop:
+  syntax: 'shop'
+  ru: 'Лавки торговцев'
+  en: 'Merchant shops'
+ah:
+  syntax: 'ah'
+  ru: 'Открыть аукцион'
+  en: 'Browse auctions'
+kit:
+  syntax: 'kit [start]'
+  ru: 'Получить набор'
+  en: 'Claim a kit'
+kits:
+  syntax: 'kits'
+  ru: 'Посмотреть наборы'
+  en: 'Browse kits'
+daily:
+  syntax: 'daily'
+  ru: 'Ежедневная награда'
+  en: 'Claim daily reward'
+events:
+  syntax: 'events'
+  ru: 'События и прогресс'
+  en: 'Events and progress'
+promo:
+  syntax: 'promo CODE'
+  ru: 'Активировать промокод'
+  en: 'Redeem a code'
+channel:
+  syntax: 'channel local/global'
+  ru: 'Сменить канал чата'
+  en: 'Switch chat channel'
+msg:
+  syntax: 'msg Steve <text>'
+  ru: 'Личное сообщение'
+  en: 'Send private message'
+r:
+  syntax: 'r <text>'
+  ru: 'Ответить собеседнику'
+  en: 'Reply privately'
+ignore:
+  syntax: 'ignore Steve'
+  ru: 'Переключить игнор'
+  en: 'Toggle ignored player'
+mail:
+  syntax: 'mail [Steve] [text]'
+  ru: 'Почта и письма офлайн'
+  en: 'Read or send mail'
+friends:
+  syntax: 'friends'
+  ru: 'Список друзей'
+  en: 'View friends'
+party:
+  syntax: 'party invite Steve'
+  ru: 'Пригласить в группу'
+  en: 'Invite to party'
+discord:
+  syntax: 'discord'
+  ru: 'Ссылка на Discord'
+  en: 'Discord link'
+site:
+  syntax: 'site'
+  ru: 'Сайт сервера'
+  en: 'Server website'
+rules:
+  syntax: 'rules'
+  ru: 'Правила сервера'
+  en: 'Server rules'
+afk:
+  syntax: 'afk'
+  ru: 'Переключить режим отсутствия'
+  en: 'Toggle away mode'
+ptime:
+  syntax: 'ptime 6000'
+  ru: 'Личное время, reset для сброса'
+  en: 'Personal time, reset to restore'
+pweather:
+  syntax: 'pweather rain'
+  ru: 'Личная погода, reset для сброса'
+  en: 'Personal weather, reset to restore'
+ext:
+  syntax: 'ext [Steve]'
+  ru: 'Потушить горящего игрока'
+  en: 'Extinguish fire'
+suicide:
+  syntax: 'suicide'
+  ru: 'Убить своего персонажа'
+  en: 'Kill your character'
+report:
+  syntax: 'report Steve <text>'
+  ru: 'Подать жалобу'
+  en: 'Submit a report'
+servergo:
+  syntax: 'servergo <server>'
+  ru: 'Перейти на другой сервер'
+  en: 'Switch server'
+admin:
+  syntax: 'admin'
+  ru: 'Панель администратора'
+  en: 'Admin panel'
+mod:
+  syntax: 'mod'
+  ru: 'Инструменты модерации'
+  en: 'Moderation tools'
+reports:
+  syntax: 'reports'
+  ru: 'Разобрать жалобы'
+  en: 'Review reports'
+history:
+  syntax: 'history Steve'
+  ru: 'История наказаний'
+  en: 'Punishment history'
+staffchat:
+  syntax: 'staffchat <text>'
+  ru: 'Написать персоналу'
+  en: 'Message staff'
+broadcast:
+  syntax: 'broadcast <text>'
+  ru: 'Объявление всем игрокам'
+  en: 'Announce to everyone'
+socialspy:
+  syntax: 'socialspy'
+  ru: 'Контроль личных сообщений'
+  en: 'Toggle message monitoring'
+vanish:
+  syntax: 'vanish'
+  ru: 'Скрыть присутствие'
+  en: 'Toggle invisibility'
+freeze:
+  syntax: 'freeze Steve'
+  ru: 'Переключить заморозку'
+  en: 'Toggle player freeze'
+kick:
+  syntax: 'kick Steve [reason]'
+  ru: 'Отключить игрока'
+  en: 'Kick a player'
+warn:
+  syntax: 'warn Steve <reason>'
+  ru: 'Выдать предупреждение'
+  en: 'Issue a warning'
+ban:
+  syntax: 'ban Steve [reason]'
+  ru: 'Заблокировать игрока'
+  en: 'Ban player'
+tempban:
+  syntax: 'tempban Steve 60 [reason]'
+  ru: 'Блокировка на минуты'
+  en: 'Temporary ban in minutes'
+unban:
+  syntax: 'unban Steve'
+  ru: 'Снять блокировку'
+  en: 'Unban player'
+mute:
+  syntax: 'mute Steve [reason]'
+  ru: 'Запретить чат'
+  en: 'Mute player'
+tempmute:
+  syntax: 'tempmute Steve 10 [reason]'
+  ru: 'Запрет чата на минуты'
+  en: 'Temporary mute in minutes'
+unmute:
+  syntax: 'unmute Steve'
+  ru: 'Вернуть доступ к чату'
+  en: 'Unmute player'
+invsee:
+  syntax: 'invsee Steve'
+  ru: 'Осмотреть инвентарь'
+  en: 'Inspect inventory'
+ecsee:
+  syntax: 'ecsee Steve'
+  ru: 'Осмотреть эндер-сундук'
+  en: 'Inspect ender chest'
+clear:
+  syntax: 'clear [Steve]'
+  ru: 'Запросить очистку инвентаря'
+  en: 'Request inventory clear'
+clearchat:
+  syntax: 'clearchat'
+  ru: 'Очистить чат'
+  en: 'Clear chat'
+clearlag:
+  syntax: 'clearlag'
+  ru: 'Очистить сущности по настройкам'
+  en: 'Run entity cleanup'
+maintenance:
+  syntax: 'maintenance'
+  ru: 'Переключить техобслуживание'
+  en: 'Toggle maintenance'
+day:
+  syntax: 'day'
+  ru: 'Установить день'
+  en: 'Set daytime'
+night:
+  syntax: 'night'
+  ru: 'Установить ночь'
+  en: 'Set night'
+sun:
+  syntax: 'sun'
+  ru: 'Ясная погода'
+  en: 'Clear weather'
+rain:
+  syntax: 'rain'
+  ru: 'Включить дождь'
+  en: 'Start rain'
+gamemode:
+  syntax: 'gamemode spectator [Steve]'
+  ru: 'Выбрать игровой режим'
+  en: 'Set game mode'
+gmc:
+  syntax: 'gmc [Steve]'
+  ru: 'Творческий режим'
+  en: 'Creative mode'
+gms:
+  syntax: 'gms [Steve]'
+  ru: 'Выживание'
+  en: 'Survival mode'
+gmsp:
+  syntax: 'gmsp [Steve]'
+  ru: 'Наблюдатель'
+  en: 'Spectator mode'
+gma:
+  syntax: 'gma [Steve]'
+  ru: 'Приключение'
+  en: 'Adventure mode'
+setspawn:
+  syntax: 'setspawn'
+  ru: 'Установить спавн'
+  en: 'Set spawn'
+tphere:
+  syntax: 'tphere Steve'
+  ru: 'Переместить игрока к себе'
+  en: 'Bring player here'
+eco:
+  syntax: 'eco give Steve 100'
+  ru: 'Изменить баланс'
+  en: 'Manage balance'
+menuedit:
+  syntax: 'menuedit'
+  ru: 'Изменить меню'
+  en: 'Edit menu'
+guiedit:
+  syntax: 'guiedit'
+  ru: 'Редактор интерфейса'
+  en: 'Interface editor'
+mregion:
+  syntax: 'mregion pos1'
+  ru: 'Задать угол визуальной области'
+  en: 'Select display area corner'
+sudo:
+  syntax: 'sudo Steve <command>'
+  ru: 'Выполнить разрешённую команду'
+  en: 'Run an allowed command'
+mayak:
+  syntax: 'mayak debug'
+  ru: 'Диагностика, reload для настроек'
+  en: 'Diagnostics, reload for settings'
+ni:
+  syntax: 'ni'
+  ru: 'Каталог предметов и ресурспак'
+  en: 'Items and resource pack'
+titles:
+  syntax: 'titles'
+  ru: 'Выбрать титул'
+  en: 'Select title'
+donate:
+  syntax: 'donate'
+  ru: 'Сравнить привилегии'
+  en: 'Compare ranks'
+j2k:
+  syntax: 'j2k me'
+  ru: 'Свои права и группа'
+  en: 'Your rank and permissions'
+prefix:
+  syntax: 'prefix Steve <text>'
+  ru: 'Задать личный тег'
+  en: 'Set personal tag'

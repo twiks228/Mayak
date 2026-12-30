@@ -4,22 +4,32 @@
 
 [English](README.md) · [Русский](README.ru.md)
 
-**Игровые меню, экономика, регионы и модерация для Paper**
+**Кликабельная справка с учётом прав, подсказки EN/RU, AsyncChatEvent и поддержка команд NexItems и AntiKiller.**
 
-[![Сборка](https://github.com/twiks228/Mayak/actions/workflows/build.yml/badge.svg)](https://github.com/twiks228/Mayak/actions/workflows/build.yml)
-![Java](https://img.shields.io/badge/Java-21-187F86)
-![Maven](https://img.shields.io/badge/Maven_Wrapper-3.9.11-3959A3)
-![Version](https://img.shields.io/badge/version-0.9.0-7953BD)
+[![Build](https://github.com/twiks228/Mayak/actions/workflows/build.yml/badge.svg)](https://github.com/twiks228/Mayak/actions/workflows/build.yml)
+![Java](https://img.shields.io/badge/JDK-21-187F86)
+![Paper](https://img.shields.io/badge/Paper-1.21.4_API-3959A3)
+![Version](https://img.shields.io/badge/version-0.9.1-7953BD)
 
-[Сборка](#сборка) · [Установка](#установка) · [Настройки](#настройки-сервера) · [Исходники](src/main/java) · [Сообщить об ошибке](https://github.com/twiks228/Mayak/issues)
+[Скачать Mayak-0.9.1.jar](https://github.com/twiks228/Mayak/releases/download/v0.9.1/Mayak-0.9.1.jar) · [Релизы](https://github.com/twiks228/Mayak/releases) · [YAML](src/main/resources) · [Issues](https://github.com/twiks228/Mayak/issues)
 
 </div>
+
+**Совместимость.** Сборка под Java 21. Проверен запуск на RiftCore 26.4.1 (Paper, Java 25). Проверка запуска не охватывает все игровые сценарии.
+
+## Что нового
+
+`/help` показывает доступные команды. Нажмите строку для подстановки команды в чат. `/help 2` листает страницы, `/help home` ищет команду. Подсказки хранятся в [guide.yml](src/main/resources/guide.yml). `/lang ru`, `/lang en` и `/lang auto` управляют языком. При language: auto в config.yml учитывается локаль клиента. Через `/settings` можно открыть NexItems. Модераторам с правами AntiKiller доступны `/ak` и `/antikiller`.
+
+Переводы кнопок находятся в [labels.properties](src/main/resources/labels.properties). Некоторые динамические сообщения остаются на русском. Для Windows доступен build.cmd.
+
+
 
 Mayak объединяет повседневные команды сервера в одном меню. Игроки начинают с `/menu`, администрация управляет модулями через `/admin`.
 
 ## Скачать и установить
 
-[Скачать Mayak-0.9.0.jar](https://github.com/twiks228/Mayak/releases/download/v0.9.0/Mayak-0.9.0.jar) · [Все релизы](https://github.com/twiks228/Mayak/releases)
+[Все релизы](https://github.com/twiks228/Mayak/releases)
 
 Ссылки English и Русский вверху меняют язык документации. Для сообщений в игре выберите `language: en` или `language: ru` в `plugins/Mayak/config.yml` и выполните `/mayak reload`. По умолчанию выбран русский. Часть подписей меню задана в коде.
 
@@ -28,7 +38,7 @@ Mayak объединяет повседневные команды сервер�
 | Paper 1.21.4 | Целевая версия, Java 21. Игровая проверка релиза не проводилась |
 | Более новые Paper, Purpur и RiftCore | Проверьте на копии сервера. Верхняя граница совместимости не установлена. Для Paper 26.1+ нужна Java 25 |
 | Старее 1.21.4 | Ниже заявленной версии API |
-| Spigot и CraftBukkit | Для Adventure и MiniMessage рекомендуется Paper |
+| Spigot и CraftBukkit | Требуется Paper AsyncChatEvent |
 | Folia, Fabric, Forge, Velocity, BungeeCord | Не поддерживаются. В сети с прокси устанавливайте JAR на игровой сервер Paper |
 
 Если скачали готовый JAR, переходите к разделу [Установка](#установка).
@@ -56,7 +66,7 @@ cd Mayak
 sh ./mvnw clean package
 ```
 
-Готовый файл — **`target/Mayak-0.9.0.jar`**. При установленном Maven также работает `mvn clean package`. На GitHub откройте Actions → Build → успешный запуск → Artifacts и распакуйте архив Mayak.
+Готовый файл — **`target/Mayak-0.9.1.jar`**. При установленном Maven также работает `mvn clean package`. На GitHub откройте Actions → Build → успешный запуск → Artifacts и распакуйте архив Mayak.
 
 ## Установка
 

@@ -65,7 +65,9 @@ final class Community implements Listener {
         m.button(34,Material.ARROW,"Меню","",()->a.open(p,"menu",0));a.show(p,m);
     }
     void settings(Player p){
-        Panel m=new Panel("Личные настройки");m.design("settings",11,12,13,14,15,20,22,24,28,30,31,32);
+        Panel m=new Panel("Личные настройки");m.design("settings",11,12,13,14,15,20,22,24,28,30,31,32,34);
+        if(Bukkit.getPluginManager().isPluginEnabled("NexItems") && p.hasPermission("nexitems.catalog"))
+            m.button(34,Material.AMETHYST_SHARD,"NexItems",a.english(p)?"Catalog and resource pack":"Каталог и ресурспак",()->{p.closeInventory();p.performCommand("ni");});
         m.button(28,Material.BELL,"Уведомления","",()->a.hub.inbox(p,0));m.button(30,Material.NAME_TAG,"Титулы","",()->{p.closeInventory();p.performCommand("titles");});if(a.donateEnabled())m.button(32,Material.GOLD_INGOT,"Сравнить привилегии","",()->{p.closeInventory();p.performCommand("donate");});
         String[] commands={"sidebar","tptoggle","paytoggle","tpauto","channel"};
         String[] labels={"Панель справа","Принимать телепорты","Принимать деньги","Автоприём друзей","Глобальный чат"};

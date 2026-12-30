@@ -1,11 +1,13 @@
 name: Release
 on:
   push:
-    tags: ['v0.9.0']
+    tags: ['v0.9.1']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   publish:
+    if: github.ref == 'refs/tags/v0.9.1'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -22,4 +24,7 @@ jobs:
       - name: Publish JAR
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v0.9.0 target/Mayak-0.9.0.jar --verify-tag --title "Mayak 0.9.0" --notes-file RELEASE.md
+        run: |
+          cd target
+          sha256sum Mayak-0.9.1.jar > SHA256SUMS.txt
+          gh release create v0.9.1 Mayak-0.9.1.jar SHA256SUMS.txt --verify-tag --title "Mayak 0.9.1" --notes-file ../RELEASE.md

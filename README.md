@@ -4,16 +4,26 @@
 
 [English](README.md) · [Русский](README.ru.md)
 
-**Survival menus, trading, land protection and moderation for Paper**
+**Paper survival toolkit with player menus, land claims, teleportation, trading, clans and moderation.**
 
 [![Build](https://github.com/twiks228/Mayak/actions/workflows/build.yml/badge.svg)](https://github.com/twiks228/Mayak/actions/workflows/build.yml)
-![Java](https://img.shields.io/badge/Java-21-187F86)
-![Maven](https://img.shields.io/badge/Maven_Wrapper-3.9.11-3959A3)
-![Version](https://img.shields.io/badge/version-0.9.0-7953BD)
+![Java](https://img.shields.io/badge/JDK-21-187F86)
+![Paper](https://img.shields.io/badge/Paper-1.21.4_API-3959A3)
+![Version](https://img.shields.io/badge/version-0.9.1-7953BD)
 
-[Download Mayak-0.9.0.jar](https://github.com/twiks228/Mayak/releases/download/v0.9.0/Mayak-0.9.0.jar) · [Releases](https://github.com/twiks228/Mayak/releases) · [Build](#build) · [Configuration](#configuration) · [Report an issue](https://github.com/twiks228/Mayak/issues)
+[Download Mayak-0.9.1.jar](https://github.com/twiks228/Mayak/releases/download/v0.9.1/Mayak-0.9.1.jar) · [Releases](https://github.com/twiks228/Mayak/releases) · [YAML](src/main/resources) · [Issues](https://github.com/twiks228/Mayak/issues)
 
 </div>
+
+**Compatibility.** Targets Java 21. Startup verified on RiftCore 26.4.1 (Paper, Java 25). This smoke test does not cover all in-game behavior.
+
+## What changed
+
+Use `/help` for commands available to you. Click a line to fill chat. `/help 2` changes pages and `/help home` finds a command. Edit [guide.yml](src/main/resources/guide.yml) to customize hints. Use `/lang ru`, `/lang en` or `/lang auto`. With language: auto in config.yml the server follows client locale. Open NexItems through `/settings`. AntiKiller staff can use `/ak` and `/antikiller`.
+
+Button translations are in [labels.properties](src/main/resources/labels.properties). Some dynamic messages remain in Russian. Windows users can run build.cmd.
+
+
 
 Players can manage homes, trade items, protect land and run clans from `/menu`. Staff can review reports and adjust server settings in `/admin`.
 
@@ -26,16 +36,16 @@ Players can manage homes, trade items, protect land and run clans from `/menu`. 
 | Paper 1.21.4 | Build target. No in-game validation for this release |
 | Later Paper, Purpur and RiftCore | Candidates for testing on a staging server. No verified upper version limit |
 | Older than 1.21.4 | Below the declared API version |
-| Spigot / CraftBukkit | Paper is recommended for Adventure and MiniMessage support |
+| Spigot / CraftBukkit | Paper AsyncChatEvent required |
 | Folia, Fabric, Forge, Velocity, BungeeCord | Unsupported. Install on the Paper backend behind a proxy |
 
 The language links above switch documentation only. For player messages set `language: en` or `language: ru` in `plugins/Mayak/config.yml` and run `/mayak reload`. The shipped default is Russian. Some menus have fixed labels.
 
 ## Install
 
-1. Download the JAR above. GitHub’s source archives are for developers.
+1. Build the JAR below. GitHub’s source archives are for developers.
 2. Stop the server and back up existing plugin data and databases.
-3. Put one copy of `Mayak-0.9.0.jar` in `plugins/` and remove older copies of the same plugin.
+3. Put one copy of `Mayak-0.9.1.jar` in `plugins/` and remove older copies of the same plugin.
 4. Start Paper and check the log. Try `/menu` and, as an administrator, `/mayak debug`.
 
 Edit the generated files in `plugins/Mayak/`. The [bundled templates](src/main/resources) are defaults for new installations. Merge example keys into existing YAML sections and use spaces for indentation.
@@ -126,7 +136,7 @@ cd Mayak
 | macOS / Linux | `sh ./mvnw clean package` |
 | System Maven | `mvn clean package` |
 
-Output: **`target/Mayak-0.9.0.jar`**. The project compiles against Spigot API 1.21.4 with Java release 21. [GitHub Actions](https://github.com/twiks228/Mayak/actions) also produces build artifacts.
+Output: **`target/Mayak-0.9.1.jar`**. The project compiles against Spigot API 1.21.4 with Java release 21. [GitHub Actions](https://github.com/twiks228/Mayak/actions) also produces build artifacts.
 
 ## Troubleshooting
 

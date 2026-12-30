@@ -1,5 +1,6 @@
 name: Mayak
-version: 0.9.0
+version: 0.9.1
+authors: [twiks228]
 api-version: '1.21.4'
 main: dev.mayak.Mayak
 softdepend: [Vault, J2KPerms, LuckPerms, PlaceholderAPI, CombatLogX, WorldGuard]
@@ -13,112 +14,112 @@ permissions:
   mayak.use: {default: true}
   mayak.admin: {default: op}
 commands:
-  orders: {permission: mayak.use}
-  notifications: {permission: mayak.use}
-  sell: {permission: mayak.use}
-  shop: {permission: mayak.use}
-  ah: {permission: mayak.use}
-  events: {permission: mayak.use}
-  top: {permission: mayak.use}
-  settings: {permission: mayak.use}
-  mod: {permission: mayak.admin}
-  gma: {permission: mayak.admin}
-  help: {permission: mayak.use}
-  clan: {permission: mayak.use}
-  channel: {permission: mayak.use}
-  region: {permission: mayak.claim}
-  gui: {permission: mayak.use}
-  sidebar: {permission: mayak.use, aliases: [sb, board]}
-  profile: {permission: mayak.use}
-  regioninfo: {permission: mayak.use}
-  mregion: {permission: mayak.admin}
-  guiedit: {permission: mayak.admin, aliases: [editgui]}
-  tpa: {permission: mayak.use}
-  tpaccept: {permission: mayak.use}
-  tpdeny: {permission: mayak.use}
-  tpahere: {permission: mayak.use}
-  tptoggle: {permission: mayak.use}
-  tpauto: {permission: mayak.use}
-  tpcancel: {permission: mayak.use}
-  home: {permission: mayak.use}
-  homes: {permission: mayak.use}
-  sethome: {permission: mayak.use}
-  delhome: {permission: mayak.use}
-  warp: {permission: mayak.use}
-  warps: {permission: mayak.use}
-  spawn: {permission: mayak.use}
-  back: {permission: mayak.use}
-  rtp: {permission: mayak.use}
-  visit: {permission: mayak.use}
-  pay: {permission: mayak.use}
-  paytoggle: {permission: mayak.use}
-  payconfirm: {permission: mayak.use}
-  balance: {permission: mayak.use}
-  bal: {permission: mayak.use}
-  baltop: {permission: mayak.use}
-  transactions: {permission: mayak.use}
-  bank: {permission: mayak.use}
-  graph: {permission: mayak.use}
-  kit: {permission: mayak.use}
-  kits: {permission: mayak.use}
-  daily: {permission: mayak.use}
-  promo: {permission: mayak.use}
-  msg: {permission: mayak.use}
-  r: {permission: mayak.use}
-  ignore: {permission: mayak.use}
-  mail: {permission: mayak.use}
-  friends: {permission: mayak.use}
-  party: {permission: mayak.use}
-  discord: {permission: mayak.use}
-  site: {permission: mayak.use}
-  rules: {permission: mayak.use}
-  afk: {permission: mayak.use}
-  ptime: {permission: mayak.use}
-  pweather: {permission: mayak.use}
-  ext: {permission: mayak.use}
-  suicide: {permission: mayak.use}
-  menu: {permission: mayak.use}
-  theme: {permission: mayak.use}
-  lang: {permission: mayak.use}
-  setwarp: {permission: mayak.use}
-  delwarp: {permission: mayak.use}
-  setspawn: {permission: mayak.admin}
-  tphere: {permission: mayak.admin}
-  eco: {permission: mayak.admin}
-  menuedit: {permission: mayak.admin}
-  broadcast: {permission: mayak.admin}
-  socialspy: {permission: mayak.admin}
-  day: {permission: mayak.admin}
-  night: {permission: mayak.admin}
-  sun: {permission: mayak.admin}
-  rain: {permission: mayak.admin}
-  admin: {permission: mayak.admin}
-  vanish: {permission: mayak.admin}
-  invsee: {permission: mayak.admin}
-  ecsee: {permission: mayak.admin}
-  freeze: {permission: mayak.admin}
-  kick: {permission: mayak.admin}
-  ban: {permission: mayak.admin}
-  tempban: {permission: mayak.admin}
-  unban: {permission: mayak.admin}
-  mute: {permission: mayak.admin}
-  tempmute: {permission: mayak.admin}
-  unmute: {permission: mayak.admin}
-  warn: {permission: mayak.admin}
-  reports: {permission: mayak.admin}
-  history: {permission: mayak.admin}
-  clearchat: {permission: mayak.admin}
-  clearlag: {permission: mayak.admin}
-  staffchat: {permission: mayak.admin}
-  maintenance: {permission: mayak.admin}
-  gamemode: {permission: mayak.admin}
-  gmc: {permission: mayak.admin}
-  gms: {permission: mayak.admin}
-  gmsp: {permission: mayak.admin}
-  clear: {permission: mayak.admin}
-  sudo: {permission: mayak.admin}
-  mayak: {permission: mayak.admin}
-  report: {permission: mayak.use}
-  servergo: {permission: mayak.use}
+  orders: {description: 'Resource orders', permission: mayak.use}
+  notifications: {description: 'Read notifications', permission: mayak.use}
+  sell: {description: 'Sell resources to server', permission: mayak.use}
+  shop: {description: 'Merchant shops', permission: mayak.use}
+  ah: {description: 'Browse auctions', permission: mayak.use}
+  events: {description: 'Events and progress', permission: mayak.use}
+  top: {description: 'Player rankings', permission: mayak.use}
+  settings: {description: 'Personal settings', permission: mayak.use}
+  mod: {description: 'Moderation tools', permission: mayak.admin}
+  gma: {description: 'Adventure mode', permission: mayak.admin}
+  help: {description: 'Command guide', permission: mayak.use}
+  clan: {description: 'Create or manage a clan', permission: mayak.use}
+  channel: {description: 'Switch chat channel', permission: mayak.use}
+  region: {description: 'Manage land claims', permission: mayak.claim}
+  gui: {description: 'Open menu', permission: mayak.use}
+  sidebar: {description: 'Toggle sidebar', permission: mayak.use, aliases: [sb, board]}
+  profile: {description: 'Player profile', permission: mayak.use}
+  regioninfo: {description: 'Land details', permission: mayak.use}
+  mregion: {description: 'Select display area corner', permission: mayak.admin}
+  guiedit: {description: 'Interface editor', permission: mayak.admin, aliases: [editgui]}
+  tpa: {description: 'Request to visit a player', permission: mayak.use}
+  tpaccept: {description: 'Accept teleport', permission: mayak.use}
+  tpdeny: {description: 'Decline teleport', permission: mayak.use}
+  tpahere: {description: 'Ask a player to come here', permission: mayak.use}
+  tptoggle: {description: 'Toggle incoming requests', permission: mayak.use}
+  tpauto: {description: 'Toggle automatic acceptance for friends', permission: mayak.use}
+  tpcancel: {description: 'Cancel sent request', permission: mayak.use}
+  home: {description: 'Return home', permission: mayak.use}
+  homes: {description: 'List homes', permission: mayak.use}
+  sethome: {description: 'Save home', permission: mayak.use}
+  delhome: {description: 'Remove home', permission: mayak.use}
+  warp: {description: 'Travel to a warp', permission: mayak.use}
+  warps: {description: 'List warps', permission: mayak.use}
+  spawn: {description: 'Go to spawn', permission: mayak.use}
+  back: {description: 'Return to previous location', permission: mayak.use}
+  rtp: {description: 'Random teleport', permission: mayak.use}
+  visit: {description: 'Visit a shared home', permission: mayak.use}
+  pay: {description: 'Send coins', permission: mayak.use}
+  paytoggle: {description: 'Toggle incoming payments', permission: mayak.use}
+  payconfirm: {description: 'Confirm payment', permission: mayak.use}
+  balance: {description: 'View account balance', permission: mayak.use}
+  bal: {description: 'Check balance', permission: mayak.use}
+  baltop: {description: 'Top balances', permission: mayak.use}
+  transactions: {description: 'Transaction history', permission: mayak.use}
+  bank: {description: 'Manage savings', permission: mayak.use}
+  graph: {description: 'Economy chart', permission: mayak.use}
+  kit: {description: 'Claim a kit', permission: mayak.use}
+  kits: {description: 'Browse kits', permission: mayak.use}
+  daily: {description: 'Claim daily reward', permission: mayak.use}
+  promo: {description: 'Redeem a code', permission: mayak.use}
+  msg: {description: 'Send private message', permission: mayak.use}
+  r: {description: 'Reply privately', permission: mayak.use}
+  ignore: {description: 'Toggle ignored player', permission: mayak.use}
+  mail: {description: 'Read or send mail', permission: mayak.use}
+  friends: {description: 'View friends', permission: mayak.use}
+  party: {description: 'Invite to party', permission: mayak.use}
+  discord: {description: 'Discord link', permission: mayak.use}
+  site: {description: 'Server website', permission: mayak.use}
+  rules: {description: 'Server rules', permission: mayak.use}
+  afk: {description: 'Toggle away mode', permission: mayak.use}
+  ptime: {description: 'Personal time, reset to restore', permission: mayak.use}
+  pweather: {description: 'Personal weather, reset to restore', permission: mayak.use}
+  ext: {description: 'Extinguish fire', permission: mayak.use}
+  suicide: {description: 'Kill your character', permission: mayak.use}
+  menu: {description: 'Main menu', permission: mayak.use}
+  theme: {description: 'Menu theme', permission: mayak.use}
+  lang: {description: 'Choose language', permission: mayak.use}
+  setwarp: {description: 'Create a paid warp', permission: mayak.use}
+  delwarp: {description: 'Remove warp', permission: mayak.use}
+  setspawn: {description: 'Set spawn', permission: mayak.admin}
+  tphere: {description: 'Bring player here', permission: mayak.admin}
+  eco: {description: 'Manage balance', permission: mayak.admin}
+  menuedit: {description: 'Edit menu', permission: mayak.admin}
+  broadcast: {description: 'Announce to everyone', permission: mayak.admin}
+  socialspy: {description: 'Toggle message monitoring', permission: mayak.admin}
+  day: {description: 'Set daytime', permission: mayak.admin}
+  night: {description: 'Set night', permission: mayak.admin}
+  sun: {description: 'Clear weather', permission: mayak.admin}
+  rain: {description: 'Start rain', permission: mayak.admin}
+  admin: {description: 'Admin panel', permission: mayak.admin}
+  vanish: {description: 'Toggle invisibility', permission: mayak.admin}
+  invsee: {description: 'Inspect inventory', permission: mayak.admin}
+  ecsee: {description: 'Inspect ender chest', permission: mayak.admin}
+  freeze: {description: 'Toggle player freeze', permission: mayak.admin}
+  kick: {description: 'Kick a player', permission: mayak.admin}
+  ban: {description: 'Ban player', permission: mayak.admin}
+  tempban: {description: 'Temporary ban in minutes', permission: mayak.admin}
+  unban: {description: 'Unban player', permission: mayak.admin}
+  mute: {description: 'Mute player', permission: mayak.admin}
+  tempmute: {description: 'Temporary mute in minutes', permission: mayak.admin}
+  unmute: {description: 'Unmute player', permission: mayak.admin}
+  warn: {description: 'Issue a warning', permission: mayak.admin}
+  reports: {description: 'Review reports', permission: mayak.admin}
+  history: {description: 'Punishment history', permission: mayak.admin}
+  clearchat: {description: 'Clear chat', permission: mayak.admin}
+  clearlag: {description: 'Run entity cleanup', permission: mayak.admin}
+  staffchat: {description: 'Message staff', permission: mayak.admin}
+  maintenance: {description: 'Toggle maintenance', permission: mayak.admin}
+  gamemode: {description: 'Set game mode', permission: mayak.admin}
+  gmc: {description: 'Creative mode', permission: mayak.admin}
+  gms: {description: 'Survival mode', permission: mayak.admin}
+  gmsp: {description: 'Spectator mode', permission: mayak.admin}
+  clear: {description: 'Request inventory clear', permission: mayak.admin}
+  sudo: {description: 'Run an allowed command', permission: mayak.admin}
+  mayak: {description: 'Diagnostics, reload for settings', permission: mayak.admin}
+  report: {description: 'Submit a report', permission: mayak.use}
+  servergo: {description: 'Switch server', permission: mayak.use}
 
 libraries: ['redis.clients:jedis:5.2.0']

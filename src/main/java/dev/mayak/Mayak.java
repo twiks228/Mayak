@@ -59,12 +59,42 @@ public final class Mayak extends JavaPlugin implements Listener {
         Player q=args.length>offset?online(args[offset]):p;
         q.setGameMode(value);say(p,q.getName()+" §8→ §b"+q.getGameMode().name().toLowerCase(Locale.ROOT));
     }
-    void helpPage(Player p){
-        p.sendMessage("§8━━━━  §b§lMAYAK  §8┃ §f"+tr(p,"Помощь","Help")+" §8━━━━");
-        for(String row:List.of("/menu|Навигация|Navigation","/sethome base|Сохранить дом|Save home","/home base|Вернуться домой|Go home","/region|Приваты|Claims","/clan|Создать клан или управлять им|Manage a clan","/j2k me|Моя привилегия|My rank","/report Steve|Подать жалобу|File report","/sidebar|Панель справа|Sidebar")){
-            var parts=row.split("[|]");p.sendMessage(" §b"+parts[0]+" §8› §7"+tr(p,parts[1],parts[2]));
+    private List<String> guides(Player p){
+        return cfg("guide").getKeys(false).stream().filter(n->{
+            var command=Bukkit.getPluginCommand(n);
+            if(command==null||!command.testPermissionSilent(p)||!allowed(p,n))return false;
+            if(n.equals("donate")&&!donateEnabled())return false;
+            if(command.getPlugin()==this&&!enabled(module(n)))return false;
+            return admin(p)||p.hasPermission("mayak.unfiltered")||!getConfig().getBoolean("filter-commands",true)
+                ||n.equals("ni")||getConfig().getStringList("visible-commands").contains(n);
+        }).toList();
+    }
+    private void guideLink(Player p,String label,String command,boolean navigate,String hint){
+        var row=new net.md_5.bungee.api.chat.TextComponent(label);
+        var action=navigate?net.md_5.bungee.api.chat.ClickEvent.Action.RUN_COMMAND:net.md_5.bungee.api.chat.ClickEvent.Action.SUGGEST_COMMAND;
+        row.setClickEvent(new net.md_5.bungee.api.chat.ClickEvent(action,command));
+        row.setHoverEvent(new net.md_5.bungee.api.chat.HoverEvent(net.md_5.bungee.api.chat.HoverEvent.Action.SHOW_TEXT,
+            new net.md_5.bungee.api.chat.hover.content.Text(hint)));
+        p.spigot().sendMessage(row);
+    }
+    void helpPage(Player p,String[] args){
+        var list=guides(p);
+        String query=args.length==0?"":args[0].toLowerCase(Locale.ROOT).replaceFirst("^/","");
+        int page=1;
+        if(query.matches("[0-9]{1,6}"))page=Integer.parseInt(query);
+        else if(!query.isBlank())list=list.contains(query)?List.of(query):list.stream().filter(n->n.startsWith(query)).toList();
+        if(list.isEmpty()){say(p,tr(p,"Нет доступных команд по запросу","No matching commands"));return;}
+        int pages=(list.size()+6)/7;
+        page=Math.min(pages,Math.max(1,page));
+        p.sendMessage("§3◆ §bMayak §8│ §f"+tr(p,"Подсказки","Commands")+" §7"+page+"/"+pages);
+        p.sendMessage(tr(p,"§7Нажмите для ввода • /help home","§7Click to fill chat • /help home"));
+        for(String n:list.subList((page-1)*7,Math.min(list.size(),page*7))){
+            String usage=cfg("guide").getString(n+".syntax",n);
+            String tip=cfg("guide").getString(n+(english(p)?".en":".ru"),n);
+            guideLink(p," §b/"+usage+" §8› §f"+tip,"/"+n+" ",false,tip+"\n§b/"+usage);
         }
-        if(admin(p))p.sendMessage(" §6/admin  §e/reports  §e/j2k help  §e/gamemode");
+        if(page>1)guideLink(p,tr(p,"§a« Назад","§a« Previous"),"/help "+(page-1),true,"/help "+(page-1));
+        if(page<pages)guideLink(p,tr(p,"§aДалее »","§aNext »"),"/help "+(page+1),true,"/help "+(page+1));
     }
     final YamlConfiguration data = new YamlConfiguration();
     private Connection db;
@@ -133,7 +163,7 @@ public final class Mayak extends JavaPlugin implements Listener {
                 provider=registration.getProvider();
             }
         } catch(Exception e){ throw new IllegalStateException("Ошибка запуска Mayak",e); }
-        getServer().getPluginManager().registerEvents(this,this);
+        getServer().getPluginManager().registerEvents(this,this); Labels.load(this); PaperChat.register(this,EventPriority.HIGH,this::chat);
         Bukkit.getWorlds().forEach(this::quiet);
         init();
         int period=gui.getInt("animation-ticks",6);
@@ -173,7 +203,7 @@ public final class Mayak extends JavaPlugin implements Listener {
     }
     private void init(){
         Bukkit.getScheduler().runTaskTimer(this,()->claims.cleanup(),1200,72000);
-        hub.discord("status","Mayak 0.9.0 запущен");
+        hub.discord("status","Mayak 0.9.1 запущен");
         Bukkit.getPluginManager().registerEvents(community,this);
         Bukkit.getPluginManager().registerEvents(market,this);
         Bukkit.getScheduler().runTaskTimer(this,community::tick,200,100);
@@ -272,7 +302,7 @@ public final class Mayak extends JavaPlugin implements Listener {
                 if(a.length>0&&a[0].equals("help")){say(s,"/mayak admin | edit | draft | preview | publish | discard | undo | redo | reload | debug | version • /region • /setwarp <name>");return true;}
                 if(a.length>0&&a[0].equals("reload")){
                     undo.clear();redo.clear();layoutRevision++;reloadConfig();loadStyle();claims.reload();gui.load(new File(getDataFolder(),"menus.yml"));refreshAll();say(s,"Reload OK");
-                }else say(s,"0.9.0 • SQL "+(failure==null?"OK":failure)+" • Vault "+(provider!=null?"external":installed("Vault"))+" • PAPI "+installed("PlaceholderAPI")+" • J2K "+installed("J2KPerms"));
+                }else say(s,"0.9.1 • SQL "+(failure==null?"OK":failure)+" • Vault "+(provider!=null?"external":installed("Vault"))+" • PAPI "+installed("PlaceholderAPI")+" • J2K "+installed("J2KPerms"));
                 return true;
             }
             if(c.equals("maintenance") && !(s instanceof Player)){
@@ -332,7 +362,7 @@ public final class Mayak extends JavaPlugin implements Listener {
                 }
                 case "report" -> reports.file(p,a);
                 case "clan" -> clans.run(p,a);
-                case "help" -> helpPage(p);
+                case "help" -> helpPage(p,a);
                 case "servergo" -> connect(p,presence.getOrDefault(arg(a,0),a[0]));
 
                 default -> {
@@ -589,7 +619,7 @@ public final class Mayak extends JavaPlugin implements Listener {
 
 
     final Map<UUID,UUID> replies=new HashMap<>(), invites=new HashMap<>(), parties=new HashMap<>();
-    final Set<UUID> frozen=new HashSet<>(), vanished=new HashSet<>(), spies=new HashSet<>();
+    final Set<UUID> frozen=java.util.concurrent.ConcurrentHashMap.newKeySet(), vanished=new HashSet<>(), spies=new HashSet<>();
     final Map<UUID,String> lastChat=new HashMap<>();
     boolean blocked(Player p){return data.getLong(key(p)+"mute")>now()||frozen.contains(p.getUniqueId());}
     void social(Player p,String c,String[] a){
@@ -662,15 +692,26 @@ public final class Mayak extends JavaPlugin implements Listener {
         return "";
     }
     String display(Player p,String fmt){return ChatColor.translateAlternateColorCodes('&',fmt).replace("{prefix}",affix(p,"prefix")).replace("{suffix}",affix(p,"suffix")).replace("{name}",p.getDisplayName());}
-    @EventHandler(priority=EventPriority.HIGH,ignoreCancelled=true)
-    public void chat(org.bukkit.event.player.PlayerChatEvent e){
-        Player p=e.getPlayer();UUID id=p.getUniqueId();String msg=e.getMessage();
-        awake(p);var action=input.remove(id);
-        if(action!=null){e.setCancelled(true);if(!msg.equalsIgnoreCase("cancel"))guard(p,()->action.accept(e.getMessage()));return;}
-        if(blocked(p)){e.setCancelled(true);return;}
-        if(staffMode.contains(id)){e.setCancelled(true);staffMessage(p,msg);return;}
-        if(!enabled("chat"))return;
-        e.setCancelled(true);
+    private volatile boolean chatModule=true;
+    private final Map<UUID,Long> muteSnapshot=new java.util.concurrent.ConcurrentHashMap<>();
+    private void chat(Player p,String text,org.bukkit.event.Cancellable event,Set<?> viewers){
+        UUID id=p.getUniqueId();
+        var action=input.remove(id);
+        boolean staff=staffMode.contains(id);
+        if(action==null && !staff && !chatModule && !frozen.contains(id) && muteSnapshot.getOrDefault(id,0L)<=now())return;
+        event.setCancelled(true);
+        var recipients=viewers.stream().filter(Player.class::isInstance).map(Player.class::cast).toList();
+        Bukkit.getScheduler().runTask(this,()->{
+            if(!p.isOnline() || Bukkit.getPlayer(id)!=p)return;
+            awake(p);
+            if(action!=null){if(!text.equalsIgnoreCase("cancel"))guard(p,()->action.accept(text));return;}
+            if(blocked(p))return;
+            if(staff){if(staffMode.contains(id))staffMessage(p,text);return;}
+            if(chatModule)sendChat(p,text,recipients);
+        });
+    }
+    private void sendChat(Player p,String msg,java.util.List<Player> recipients){
+        UUID id=p.getUniqueId();
         if(clocks.getOrDefault(key(p)+"chat",0L)>now() || (msg.equals(lastChat.get(id))&&clocks.getOrDefault(key(p)+"repeat",0L)>now()))return;
         clocks.put(key(p)+"chat",now()+getConfig().getLong("chat-delay."+groupName(p),900));clocks.put(key(p)+"repeat",now()+10000);lastChat.put(id,msg);
         if(getConfig().getBoolean("block-links",false)&&msg.toLowerCase(Locale.ROOT).matches(".*(https?://|www[.]).*")){say(p,tr(p,"Ссылки отключены","Links disabled"));return;}
@@ -682,7 +723,7 @@ public final class Mayak extends JavaPlugin implements Listener {
         if(p.hasPermission("j2k.chat.bold"))msg=msg.replaceAll("(?i)&l","§l");
         String head=format(p,cfg("display").getString(global?"chat.global":"chat.local","{tag}{name} &8› &f"),zone(p));
         double radius=getConfig().getDouble("chat-radius",100);
-        for(Player q:e.getRecipients()){
+        for(Player q:recipients){if(!q.isOnline())continue;
             if(flag(q,"ignore."+id)||!q.canSee(p))continue;
             if(!global&&(p.getWorld()!=q.getWorld()||p.getLocation().distanceSquared(q.getLocation())>radius*radius))continue;
             String tag="@"+q.getName();
@@ -702,7 +743,7 @@ public final class Mayak extends JavaPlugin implements Listener {
             e.disallow(org.bukkit.event.player.PlayerLoginEvent.Result.KICK_OTHER,data.getBoolean("maintenance")?maintenanceText():"Access restricted");
     }
     @EventHandler public void join(org.bukkit.event.player.PlayerJoinEvent e){
-        var p=e.getPlayer();remember(p);activity.put(p.getUniqueId(),now());data.set(key(p)+"afk",false);reports.notifyAuthor(p);community.sync(p);community.restore(p);
+        var p=e.getPlayer();muteSnapshot.put(p.getUniqueId(),data.getLong(key(p)+"mute"));remember(p);activity.put(p.getUniqueId(),now());data.set(key(p)+"afk",false);reports.notifyAuthor(p);community.sync(p);community.restore(p);
         if(!getConfig().getString("redis-uri","").isEmpty())arrival(p);
         e.setJoinMessage(null);
         if(!p.hasPlayedBefore()&&enabled("rewards")&&!getConfig().getString("starter","start").isBlank())
@@ -711,7 +752,7 @@ public final class Mayak extends JavaPlugin implements Listener {
     @EventHandler public void quit(PlayerQuitEvent e){
         var p=e.getPlayer();UUID id=p.getUniqueId();
         hub.editing.remove(id);community.sync(p);community.restore(p);vanished.remove(id);e.setQuitMessage(null);activeMenus.remove(id);staffMode.remove(id);clickTimes.remove(id);activity.remove(id);active.remove(id);
-        release(p);corners.remove(id);spies.remove(id);input.remove(id);payments.remove(id);cancel(p);back.remove(id);requests.remove(id);requests.values().removeIf(r->r.from.equals(id));
+        release(p);corners.remove(id);spies.remove(id);input.remove(id);muteSnapshot.remove(id);payments.remove(id);cancel(p);back.remove(id);requests.remove(id);requests.values().removeIf(r->r.from.equals(id));
     }
 
 
@@ -773,8 +814,8 @@ public final class Mayak extends JavaPlugin implements Listener {
                 String note=c+" "+String.join(" ",a);
                 switch(c){
                     case "freeze" -> {if(!frozen.add(target))frozen.remove(target);say(p,"Freeze "+frozen.contains(target));}
-                    case "unban","unmute" -> data.set(path+c.substring(2),null);
-                    case "mute","tempmute" -> data.set(path+"mute",until);
+                    case "unban","unmute" -> {data.set(path+c.substring(2),null);if(c.equals("unmute"))muteSnapshot.remove(target);}
+                    case "mute","tempmute" -> {data.set(path+"mute",until);muteSnapshot.put(target,until);}
                     case "ban","tempban" -> {data.set(path+"ban",until);if(q!=null)q.kickPlayer(note);}
                     case "kick" -> online(a[0]).kickPlayer(note);
                     case "warn" -> say(online(a[0]),note);
@@ -811,9 +852,9 @@ public final class Mayak extends JavaPlugin implements Listener {
     final Map<UUID,Location> corners=new HashMap<>();
     YamlConfiguration cfg(String name){return files.get(name);}
     void loadStyle() throws Exception {
-        InterfaceSkin.load(this);
+        chatModule=enabled("chat"); InterfaceSkin.load(this);
         Map<String,YamlConfiguration> next=new HashMap<>();
-        for(String name:List.of("display","regions","admin","ru","en","community","rift")){
+        for(String name:List.of("display","regions","admin","ru","en","community","rift","guide")){
             File f=new File(getDataFolder(),name+".yml");
             if(!f.exists())saveResource(f.getName(),false);
             var y=new YamlConfiguration();y.load(f);
@@ -829,10 +870,10 @@ public final class Mayak extends JavaPlugin implements Listener {
         }
         files.putAll(next);
     }
-    boolean english(Player p){
+    public boolean english(Player p){
         if(getConfig().getBoolean("allow-language-change",true)&&data.contains(key(p)+"language"))
             return "en".equals(data.getString(key(p)+"language"));
-        return getConfig().getString("language","ru").equalsIgnoreCase("en");
+        String language=getConfig().getString("language","ru");return language.equalsIgnoreCase("auto")?!p.getLocale().startsWith("ru"):language.equalsIgnoreCase("en");
     }
     String word(Player p,String name){
         return color(cfg(english(p)?"en":"ru").getString(name,name));
@@ -1152,6 +1193,7 @@ public final class Mayak extends JavaPlugin implements Listener {
     }
     String usage(CommandSender sender,String cmd){
         boolean en=sender instanceof Player p&&english(p);
+        if(cfg("guide")!=null&&cfg("guide").contains(cmd+".syntax"))return (en?"Usage":"Формат")+" §b/"+cfg("guide").getString(cmd+".syntax")+" §7• "+cfg("guide").getString(cmd+(en?".en":".ru"));
         String tail=switch(cmd){
             case "tempban","tempmute" -> en?"<player> <minutes> [reason]":"<игрок> <минуты> [причина]";
             case "warn","report","msg","mail" -> en?"<player> <text>":"<игрок> <текст>";
@@ -1189,7 +1231,7 @@ public final class Mayak extends JavaPlugin implements Listener {
     final Map<UUID,Panel> activeMenus=new HashMap<>();
     void show(Player p,Panel m){
         if(!m.editor&&!m.main&&!m.actions.containsKey(35)&&m.inventory.getItem(35)==null)m.button(35,Material.BARRIER,word(p,"button-close"),"",p::closeInventory);
-        hub.decorate(p,m);activeMenus.put(p.getUniqueId(),m);
+        m.inventory=Labels.localize(m,m.inventory,m.heading,m.labels,english(p));hub.decorate(p,m);activeMenus.put(p.getUniqueId(),m);
         p.openInventory(m.inventory);
         
     }
@@ -1512,6 +1554,7 @@ public final class Mayak extends JavaPlugin implements Listener {
     public List<String> onTabComplete(CommandSender sender, Command c, String label, String[] args) {
         if (!(sender instanceof Player p)||args.length==0)return List.of();
         String key=args[args.length-1].toLowerCase(Locale.ROOT);
+        if(args.length==1&&c.getName().equals("help"))return guides(p).stream().filter(n->n.startsWith(key)).toList();
         if(args.length==3&&c.getName().equals("region")&&Set.of("invite","invate").contains(args[0]))return claims.ids(p).stream().filter(n->n.startsWith(key)).toList();
         if(args.length==2&&c.getName().equals("clan")&&Set.of("invite","kick").contains(args[0])||
             args.length==2&&c.getName().equals("gamemode")||args.length==1&&Set.of("gmc","gms","gmsp","gma").contains(c.getName())||
@@ -1605,16 +1648,16 @@ public final class Mayak extends JavaPlugin implements Listener {
         String design;final Set<Integer> fixed=new HashSet<>();final Map<Integer,Integer> original=new HashMap<>();
         void design(String id,Integer... slots){design=id;fixed.addAll(List.of(slots));}
         boolean main, busy;
-        final Inventory inventory;
+        Inventory inventory; final String heading; final Set<Integer> labels=new HashSet<>();
         final Map<Integer,Runnable> right=new HashMap<>();
         final Map<Integer,Runnable> actions = new HashMap<>();
         Panel(String title){this(title,36);}
-        Panel(String title,int size) { inventory = Bukkit.createInventory(this,size,InterfaceSkin.title+title); }
+        Panel(String title,int size) { heading=InterfaceSkin.title+title; inventory = Bukkit.createInventory(this,size,heading); }
         public Inventory getInventory() { return inventory; }
         void button(int slot, Material material, String name, String help, Runnable action) {
             ItemStack item = new ItemStack(material);
             var meta = item.getItemMeta();
-            meta.setDisplayName(InterfaceSkin.button+name);
+            labels.add(slot);meta.setDisplayName(InterfaceSkin.button+name);
             meta.setLore(InterfaceSkin.wrap(Arrays.asList(help.split("[|]"))));
             item.setItemMeta(meta);
             inventory.setItem(slot,item);
@@ -1712,7 +1755,7 @@ public final class Mayak extends JavaPlugin implements Listener {
         if(m.editor&&e.getRawSlots().size()==1&&e.getWhoClicked() instanceof Player p&&admin(p))
             runAction(p,m,m.actions.get(e.getRawSlots().iterator().next()));
     }
-    final Set<UUID> staffMode=new HashSet<>();
+    final Set<UUID> staffMode=java.util.concurrent.ConcurrentHashMap.newKeySet();
     void staffMessage(Player p,String message){
         UUID id=p.getUniqueId();
         if(!admin(p)){staffMode.remove(id);return;}
@@ -1733,7 +1776,7 @@ public final class Mayak extends JavaPlugin implements Listener {
         String n=raw.toLowerCase(Locale.ROOT);
         if(Set.of("ah","shop","clan").contains(n)&&!p.hasPermission("mayak.feature."+n))return false;
         if(n.equals("mayak:tpaccept")||n.equals("mayak:tpdeny"))return true;
-        if(n.contains(":"))return false;
+        if(Set.of("ak","antikiller").contains(n))return Bukkit.getPluginManager().isPluginEnabled("AntiKiller")&&(p.hasPermission("antikiller.staff")||p.hasPermission("antikiller.reload"));if(Set.of("ni","nexitems").contains(n))return Bukkit.getPluginManager().isPluginEnabled("NexItems")&&p.hasPermission("nexitems.catalog"); if(n.contains(":"))return false;
         if(n.equals("prefix")&&p.hasPermission("j2k.admin"))return true;
         if(n.equals("titles")||n.equals("donate")&&donateEnabled()||n.equals("j2k")||getConfig().getStringList("extra-commands").contains(n))return true;
         var cmd=getCommand(getConfig().getString("aliases."+n,n));
@@ -1743,7 +1786,7 @@ public final class Mayak extends JavaPlugin implements Listener {
     public void tree(org.bukkit.event.player.PlayerCommandSendEvent e){
         Player p=e.getPlayer();
         if(!admin(p)&&!p.hasPermission("mayak.unfiltered")&&getConfig().getBoolean("filter-commands",true))
-            e.getCommands().removeIf(n->!allowed(p,n)||!getConfig().getStringList("visible-commands").contains(n)&&!(Set.of("prefix","j2k").contains(n)&&p.hasPermission("j2k.admin")));
+            e.getCommands().removeIf(n->!allowed(p,n)||!n.equals("ni")&&!n.equals("ak")&&!getConfig().getStringList("visible-commands").contains(n)&&!(Set.of("prefix","j2k").contains(n)&&p.hasPermission("j2k.admin")));
     }
     @Override public void onDisable(){
         if(cfg("rift")!=null)hub.discord("status","Сервер останавливается");
@@ -1759,3 +1802,9 @@ public final class Mayak extends JavaPlugin implements Listener {
         try{if(db!=null)db.close();}catch(SQLException e){getLogger().log(java.util.logging.Level.SEVERE,"SQL close",e);}
     }
 }
+
+
+
+
+
+
