@@ -1,0 +1,22 @@
+# Изменения /admin и Shift + ПКМ записываются сюда.
+market:
+  hours: 72
+  lots: 10
+  orders: 5
+  expand: 5000
+  dynamic: true
+buyback:
+  COBBLESTONE: 1
+  OAK_LOG: 4
+  WHEAT: 3
+  CARROT: 2
+  IRON_INGOT: 25
+  GOLD_INGOT: 45
+  DIAMOND: 150
+clans:
+  cost: 5000
+discord:
+  enabled: false
+  webhook: ''
+  events: [report, punishment, event, status]
+buttons: {}

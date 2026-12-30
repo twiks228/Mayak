@@ -1,0 +1,75 @@
+# ru | en. /lang auto сбрасывает личный выбор.
+language: ru
+allow-language-change: true
+storage: sqlite
+mysql:
+  url: 'jdbc:mysql://localhost:3306/mayak'
+  user: mayak
+  password: ''
+use-vault: false
+max-homes: 5
+starting-balance: 100
+request-seconds: 60
+delay: 3
+radius: 1000
+kits:
+  start:
+    seconds: 86400
+    items:
+      BREAD: 16
+      STONE_PICKAXE: 1
+      TORCH: 32
+vault-provider: true
+paid-kits: false
+rank-kits: false
+starter: start
+confirm-from: 1000
+daily-base: 25
+salary: 50
+active-minutes: 30
+interest-percent: 1
+promos: {}
+# Example: {WELCOME: 100}
+modules: {claims: true, travel: true, economy: true, rewards: true, social: true, utilities: true, interface: true, chat: true}
+aliases: {hub: spawn, v: vanish}
+cooldowns: {rtp: 30}
+prices: {}
+chat-radius: 100
+join: '&a+ {prefix}{name}{suffix}'
+quit: '&c- {prefix}{name}{suffix}'
+messages:
+  discord: 'Discord не настроен'
+  site: 'Сайт не настроен'
+  rules: 'Уважайте других игроков.'
+announcements: ['<gradient:#40e0d0:#b799ff>Mayak</gradient> • /menu']
+announcement-seconds: 300
+clear-age-seconds: 240
+sudo-allowed: [menu, homes, balance]
+velocity-servers: []
+redis-uri: ''
+server-id: lobby
+update-url: ''
+
+
+ 
+# Creating a warp always requires confirmation.
+warp-price: 50000
+click-delay-ms: 150
+quiet-advancements: true
+maintenance-text: '&6Сервер на техобслуживании &8• &fServer under maintenance'
+staff-format: '&8[&cSTAFF&8] {tag}&f{name} &8› &e'
+filter-commands: true
+# Additional commands from other plugins allowed for players
+extra-commands: []
+visible-commands: [channel, tpahere, invitehome, visit, mail, report, friends, party, ignore, ext, menu, home, sethome, homes, spawn, rtp, back, region, warp, warps, setwarp, delwarp, tpa, tpaccept, tpdeny, msg, r, pay, bal, kit, kits, daily, sidebar, lang, j2k]
+chat-delay: {default: 900, vip: 750, premium: 600}
+block-links: false
+block-caps: false
+
+
+backup-minutes: 60
+
+
+afk-seconds: 300
+report-delay: 30
+clan-limit: 20

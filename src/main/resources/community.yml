@@ -1,0 +1,25 @@
+# Интервалы в минутах. Цены в монетах.
+right-click-profile: true
+clan:
+  xp-per-minute: 1
+  xp: 100
+  upgrade: 1000
+  slots-per-level: 2
+  max-level: 10
+  protect-allies: true
+market:
+  max-price: 100000000
+  max-lots: 500
+events:
+  enabled: true
+  duration-minutes: 10
+  interval-minutes: 60
+  goal: 10
+  reward: 500
+report-categories: [Чат, Гриферство, Читы, Мошенничество, Другое]
+# Срок выбирается по числу предыдущих применений этого шаблона.
+sanctions:
+  spam: {reason: Спам, command: tempmute, minutes: [5, 15, 60]}
+  insult: {reason: Оскорбления, command: tempmute, minutes: [15, 60, 180]}
+  grief: {reason: Гриферство, command: tempban, minutes: [60, 720, 1440]}
+  abuse: {reason: Обман, command: tempban, minutes: [120, 1440, 4320]}

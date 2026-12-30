@@ -1,0 +1,10 @@
+# Визуальные области. При пересечении выше priority выигрывает.
+# /mregion pos1 и /mregion pos2 задают углы, /mregion set имя владелец сохраняет.
+regions: {}
+# regions:
+#   market:
+#     world: world
+#     owner: Jake_J2K
+#     min: [-20, -64, -20]
+#     max: [20, 319, 20]
+#     priority: 1

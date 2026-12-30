@@ -1,0 +1,30 @@
+# & — стандартные цвета Minecraft. Группы берутся из J2KPerms.
+refresh-ticks: 40
+tab:
+  enabled: true
+  header: [' ', '&3◆  &b&lRIFT&f&lCORE  &3◆', '&7{online} &8/ &7{max}   &8•   &b{ping} ms   &8•   &a{tps} TPS', ' ']
+  footer: [' ', '&b/menu  &8•  &f/spawn  &8•  &b/homes', '&8{world}  &7·  &f{region}', ' ']
+  name: '{tag}&f{name}{suffix}'
+  tags:
+    default: '&7[&f{default}&7] '
+    vip: '&6[&eVIP&6] '
+    premium: '&3[&bPremium&3] '
+  order: [premium, vip, default]
+chat:
+  local: '&8[&7{local}&8] {tag}&f{name}{suffix} &8› &7'
+  global: '&8[&b{global}&8] {tag}&f{name}{suffix} &3› &f'
+  join: '&a+ {tag}&f{name}'
+  quit: '&c− {tag}&f{name}'
+sidebar:
+  enabled: true
+  default-visible: true
+  title: '&3◆ &b&lRIFT&f&lCORE'
+  lines:
+    - '&f{name} &8· &b{ping} ms'
+    - '&7{rankLabel} &f{rank}'
+    - '&7{cash} &6{balance} &e◆'
+    - '&7{timeLabel} &f{time}'
+    - ' '
+    - '&3⌖ &f{region}'
+    - '&7{ownerLabel} &b{owner}'
+    - '&8/sidebar'

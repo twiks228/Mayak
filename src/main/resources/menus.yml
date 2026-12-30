@@ -1,0 +1,35 @@
+title: 'Навигация'
+homes: Дома
+warps: Варпы
+players: Игроки
+animation-ticks: 5
+frames: [CYAN_STAINED_GLASS_PANE, LIGHT_BLUE_STAINED_GLASS_PANE, WHITE_STAINED_GLASS_PANE, LIGHT_BLUE_STAINED_GLASS_PANE, CYAN_STAINED_GLASS_PANE, BLUE_STAINED_GLASS_PANE]
+sounds:
+  open: 'block.note_block.harp'
+  click: 'ui.button.click'
+  teleport: 'entity.enderman.teleport'
+buttons:
+  orders: {slot: 11, icon: WRITABLE_BOOK, title: 'Заказы', hint: 'Заказать ресурсы или заработать'}
+  sell: {slot: 22, icon: GOLD_NUGGET, title: 'Скупка', hint: 'Продать обычные ресурсы серверу'}
+  notifications: {slot: 29, icon: BELL, title: 'Уведомления', hint: 'Почта, продажи, приглашения и награды'}
+  shop: {slot: 24, icon: EMERALD, title: 'Лавки', hint: 'Магазины жителей и игроков'}
+  ah: {slot: 20, icon: CHEST_MINECART, title: 'Аукцион', hint: 'Купить или выставить предмет из руки'}
+  events: {slot: 6, icon: FIREWORK_ROCKET, title: 'События', hint: 'Прогресс и награды'}
+  top: {slot: 5, icon: GOLD_INGOT, title: 'Рейтинг', hint: 'Убийства, смерти, K/D и монеты'}
+  settings: {slot: 3, icon: COMPARATOR, title: 'Настройки', hint: 'Панель, язык, переводы и запросы'}
+  clan: {slot: 10, icon: WHITE_BANNER, title: Кланы, hint: Создать клан или управлять составом}
+  help: {slot: 15, icon: KNOWLEDGE_BOOK, title: Справка, hint: Основные команды}
+  homes: {slot: 13, icon: CYAN_BED, title: Дома, hint: Личные точки}
+  warps: {slot: 12, icon: COMPASS, title: Варпы, hint: Общие места}
+  players: {slot: 14, icon: ENDER_PEARL, title: Игроки, hint: Запросить телепортацию}
+  pay: {slot: 16, icon: GOLD_INGOT, title: '{balance} монет', hint: 'Перевод через /pay'}
+  spawn: {slot: 19, icon: BEACON, title: Спавн, hint: На главную точку}
+  back: {slot: 21, icon: CLOCK, title: Назад, hint: Предыдущая позиция}
+  rtp: {slot: 23, icon: GRASS_BLOCK, title: Исследовать, hint: Случайная точка}
+  kit: {slot: 25, icon: CHEST, title: Припасы, hint: Получить стартовый набор}
+  close: {slot: 31, icon: BARRIER, title: Закрыть, hint: Вернуться в игру}
+  kits: {slot: 28, icon: BARREL, title: Наборы, hint: Просмотр}
+  daily: {slot: 30, icon: SUNFLOWER, title: Сегодня, hint: Забрать награду}
+  transactions: {slot: 32, icon: BOOK, title: История, hint: Операции}
+  graph: {slot: 34, icon: MAP, title: Экономика, hint: График}
+  profile: {slot: 4, icon: PLAYER_HEAD, title: '{player}', hint: '{stats}'}

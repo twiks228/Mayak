@@ -1,0 +1,42 @@
+# Радиус считается от блока в обе стороны по X и Z, по вертикали — весь мир.
+enabled: true
+limit: 2
+spawn-buffer: 32
+disabled-worlds: []
+blocks:
+  small:
+    material: IRON_BLOCK
+    radius: 5
+    price: 0
+    ru: '&bМалый приват'
+    en: '&bSmall claim'
+  medium:
+    material: GOLD_BLOCK
+    radius: 12
+    price: 250
+    ru: '&6Усадьба'
+    en: '&6Homestead'
+  large:
+    material: DIAMOND_BLOCK
+    radius: 25
+    price: 1000
+    ru: '&3Большой приват'
+    en: '&3Large claim'
+  clan:
+    material: EMERALD_BLOCK
+    radius: 24
+    price: 25000
+    ru: '&aКлановая территория'
+    en: 'Clan land'
+# 0 участник, 1 офицер, 2 заместитель, 3 лидер
+clan-build-role: 1
+allowed: {PVP: true, CHESTS: true, DOORS: true, WATER: true, LAVA: true, MOBS: true, MECHANISMS: true, ANIMALS: true, EXPLOSIONS: true, FIRE: true, PISTONS: true, HOPPERS: true, PEARLS: true, VEHICLES: true}
+limits: {default: 2, vip: 4, premium: 8}
+
+tnt:
+  break-blocks: false
+  break-core: false
+  hurt-players: false
+
+
+cleanup: {enabled: true, months: 11, warning-days: 14}
