@@ -1,0 +1,25 @@
+name: Release
+on:
+  push:
+    tags: ['v0.9.0']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: sh ./mvnw -B -ntp clean package
+      - name: Publish JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.9.0 target/Mayak-0.9.0.jar --verify-tag --title "Mayak 0.9.0" --notes-file RELEASE.md

@@ -2,102 +2,89 @@
 
 # Mayak
 
-**Игровые меню, экономика, регионы и модерация для Paper**
+[English](README.md) · [Русский](README.ru.md)
 
-[![Сборка](https://github.com/twiks228/Mayak/actions/workflows/build.yml/badge.svg)](https://github.com/twiks228/Mayak/actions/workflows/build.yml)
+**Survival menus, trading, land protection and moderation for Paper**
+
+[![Build](https://github.com/twiks228/Mayak/actions/workflows/build.yml/badge.svg)](https://github.com/twiks228/Mayak/actions/workflows/build.yml)
 ![Java](https://img.shields.io/badge/Java-21-187F86)
 ![Maven](https://img.shields.io/badge/Maven_Wrapper-3.9.11-3959A3)
 ![Version](https://img.shields.io/badge/version-0.9.0-7953BD)
 
-[Сборка](#сборка) · [Установка](#установка) · [Настройки](#настройки-сервера) · [Исходники](src/main/java) · [Сообщить об ошибке](https://github.com/twiks228/Mayak/issues)
+[Download Mayak-0.9.0.jar](https://github.com/twiks228/Mayak/releases/download/v0.9.0/Mayak-0.9.0.jar) · [Releases](https://github.com/twiks228/Mayak/releases) · [Build](#build) · [Configuration](#configuration) · [Report an issue](https://github.com/twiks228/Mayak/issues)
 
 </div>
 
-Mayak объединяет повседневные команды сервера в одном меню. Игроки начинают с `/menu`, администрация управляет модулями через `/admin`.
+Players can manage homes, trade items, protect land and run clans from `/menu`. Staff can review reports and adjust server settings in `/admin`.
 
-## Сборка
+## Compatibility
 
-Нужны **JDK 21 или новее** и интернет для первой сборки. Проверьте `java -version` и `javac -version`. Maven Wrapper скачает Maven и зависимости. Устанавливать второй плагин для компиляции не требуется.
+**Target:** Paper for Minecraft Java Edition 1.21.4. The plugin declares API 1.21.4 and requires Java 21 or later. Use the Java version required by your server (Java 21 for Paper 1.21.4, Java 25 for Paper 26.1+).
 
-```bash
-git clone https://github.com/twiks228/Mayak.git
-cd Mayak
-```
-
-Если вы скачали ZIP, распакуйте его и откройте терминал в каталоге с `pom.xml`.
-
-**Windows PowerShell**
-
-```powershell
-.\mvnw.cmd clean package
-```
-
-**Linux и macOS**
-
-```sh
-sh ./mvnw clean package
-```
-
-Готовый файл — **`target/Mayak-0.9.0.jar`**. При установленном Maven также работает `mvn clean package`. На GitHub откройте Actions → Build → успешный запуск → Artifacts и распакуйте архив Mayak.
-
-## Установка
-
-1. Остановите сервер Paper. Перед обновлением сохраните копию каталога данных плагина и базы.
-2. Поместите один JAR Mayak в `plugins/`. Уберите предыдущую версию из этой папки.
-3. Запустите сервер и проверьте журнал загрузки. Откройте `/menu` и `/mayak version` под администратором.
-4. Изменяйте рабочие файлы в `plugins/Mayak/`. В [src/main/resources](src/main/resources) хранятся шаблоны для новых установок. После изменения исходных шаблонов пересоберите JAR.
-
-Сборка использует Spigot API 1.21.4 и целевую версию Java 21. Для запуска сервера выбирайте JDK по требованиям конкретной версии Paper. Совместимость с каждой сборкой сервера проверяйте на копии мира.
-
-## Что получает игрок
-
-| Раздел | С чего начать | Что можно сделать |
-| --- | --- | --- |
-| Профиль | `/menu` · `/settings` · `/notifications` | Посмотреть данные игрока, изменить личные настройки, прочитать уведомления |
-| Перемещение | `/sethome base` · `/home base` · `/back` | Сохранить базу, вернуться домой или к предыдущей точке |
-| Приваты | `/region` · `/region market` | Настроить доступ, передать, продать или сдать участок |
-| Экономика | `/bal` · `/pay` · `/baltop` | Проверить баланс, перевести деньги, открыть рейтинг |
-| Торговля | `/ah` · `/shop` · `/sell` · `/orders` | Найти лот, открыть лавку, продать ресурсы серверу или заказать их |
-| Кланы | `/clan` · `/clan top` | Управлять ролями, базой, казной, гербом и улучшениями |
-| Награды | `/kits` · `/daily` · `/events` | Посмотреть наборы, забрать ежедневную награду, выбрать событие |
-| Поддержка | `/report` · `/reports` | Игрок отправляет жалобу, персонал принимает её в работу и закрывает |
-
-[Все команды и базовые права](docs/COMMANDS.md) · [Описание плагина для сервера](src/main/resources/plugin.yml)
-
-### Три сценария для первого вечера
-
-**Пригласить соседа.** Встаньте в своём регионе и выполните `/region invite Steve`. Это сразу даёт право строить. Для выбора из нескольких участков используйте `/region invite Steve list`. Отозвать доступ можно через `/region remove Steve`.
-
-**Сдать дом на неделю.** Нажмите ПКМ по ядру → «Сдать в аренду» → введите `1000 7`. Игрок платит 1 000 монет за все семь дней через `/region market`. Владелец сохраняет доступ. До конца аренды снять ядро нельзя.
-
-**Заказать алмазы.** В `/orders` выберите «Создать заказ» и введите `DIAMOND 8 500`. После подтверждения резервируется 500 монет за восемь алмазов. Исполнитель сдаёт предметы из основной руки. Заказчик забирает их в том же меню.
-
-## Настройки сервера
-
-| Файл | Что менять |
+| Server | Support |
 | --- | --- |
-| [config.yml](src/main/resources/config.yml) | Язык, SQLite или MySQL, стартовый баланс, дома, задержки и наборы |
-| [protection.yml](src/main/resources/protection.yml) | Ядра, стоимость, флаги, TNT и очистка заброшенных участков |
-| [regions.yml](src/main/resources/regions.yml) | Подписи визуальных областей. Защиту создаёт ядро привата |
-| [rift.yml](src/main/resources/rift.yml) | Рынок, скупка, улучшения кланов, кнопки и Discord |
-| [display.yml](src/main/resources/display.yml) | TAB, чат и отображение тегов |
-| [menus.yml](src/main/resources/menus.yml) · [interface.yml](src/main/resources/interface.yml) | Слоты, предметы и оформление |
-| [community.yml](src/main/resources/community.yml) · [admin.yml](src/main/resources/admin.yml) | Параметры игровых модулей и администрации |
-| [ru.yml](src/main/resources/ru.yml) · [en.yml](src/main/resources/en.yml) | Русские и английские сообщения |
+| Paper 1.21.4 | Build target. No in-game validation for this release |
+| Later Paper, Purpur and RiftCore | Candidates for testing on a staging server. No verified upper version limit |
+| Older than 1.21.4 | Below the declared API version |
+| Spigot / CraftBukkit | Paper is recommended for Adventure and MiniMessage support |
+| Folia, Fabric, Forge, Velocity, BungeeCord | Unsupported. Install on the Paper backend behind a proxy |
 
-### Пример настройки экономики
+The language links above switch documentation only. For player messages set `language: en` or `language: ru` in `plugins/Mayak/config.yml` and run `/mayak reload`. The shipped default is Russian. Some menus have fixed labels.
 
-В `config.yml` измените существующие ключи. Стартовый баланс применяется к новым счетам.
+## Install
+
+1. Download the JAR above. GitHub’s source archives are for developers.
+2. Stop the server and back up existing plugin data and databases.
+3. Put one copy of `Mayak-0.9.0.jar` in `plugins/` and remove older copies of the same plugin.
+4. Start Paper and check the log. Try `/menu` and, as an administrator, `/mayak debug`.
+
+Edit the generated files in `plugins/Mayak/`. The [bundled templates](src/main/resources) are defaults for new installations. Merge example keys into existing YAML sections and use spaces for indentation.
+
+## Player guide
+
+| Area | Commands | Example |
+| --- | --- | --- |
+| Profile | `/menu`, `/settings`, `/notifications` | Read alerts and change personal settings |
+| Travel | `/sethome base`, `/home base`, `/back` | Save a base and return to it |
+| Land | `/region`, `/region market` | Manage access, sell or rent a plot |
+| Economy | `/bal`, `/pay`, `/baltop` | Check balances and transfer coins |
+| Trading | `/ah`, `/shop`, `/sell`, `/orders` | Browse auctions, manage shops or request materials |
+| Clans | `/clan`, `/clan top` | Manage roles, treasury, base and upgrades |
+| Rewards | `/kits`, `/daily`, `/events` | Claim rewards and join events |
+| Moderation | `/report`, `/reports` | Submit a report or review the staff queue |
+
+[All 107 commands and permissions](docs/COMMANDS.md)
+
+**Invite a builder.** Stand inside your claim and run `/region invite Steve`. This immediately grants build access. Use `/region invite Steve list` to choose another plot or `/region remove Steve` to revoke access.
+
+**Rent a house.** Right-click the core and select rental. Enter `1000 7` for a total of 1,000 coins over seven days. The tenant pays through `/region market`. The owner retains access and the core is locked for the rental period.
+
+**Order diamonds.** Create an order in `/orders` and enter `DIAMOND 8 500`. Confirmation reserves 500 coins for all eight diamonds. A supplier delivers them from their main hand. Collect them in the orders menu.
+
+## Configuration
+
+| File | Settings |
+| --- | --- |
+| [config.yml](src/main/resources/config.yml) | Language, SQLite/MySQL, starting balance, homes, delays and kits |
+| [protection.yml](src/main/resources/protection.yml) | Claim cores, TNT, flags and inactive claims |
+| [regions.yml](src/main/resources/regions.yml) | Display areas. Use claim cores for protection |
+| [rift.yml](src/main/resources/rift.yml) | Trading, clan upgrades, Discord and button overrides |
+| [display.yml](src/main/resources/display.yml) | Chat, TAB and tags |
+| [menus.yml](src/main/resources/menus.yml) and [interface.yml](src/main/resources/interface.yml) | Layout and icons |
+| [community.yml](src/main/resources/community.yml) and [admin.yml](src/main/resources/admin.yml) | Gameplay and staff settings |
+| [en.yml](src/main/resources/en.yml) and [ru.yml](src/main/resources/ru.yml) | Messages |
+
+Example for new accounts in config.yml
 
 ```yaml
-language: ru
+language: en
 storage: sqlite
 max-homes: 3
 starting-balance: 250
 delay: 5
 ```
 
-В `rift.yml` можно ограничить время продажи двумя сутками и установить фиксированную цену скупки железа. Сохраните остальные материалы в разделе `buyback`.
+Set a 48-hour auction window and a fixed iron buyback price in rift.yml
 
 ```yaml
 market:
@@ -110,30 +97,39 @@ buyback:
   IRON_INGOT: 30
 ```
 
-При `dynamic: true` скупка реагирует на спрос в пределах 50–200% базовой цены. Цену своего лота выбирает продавец. Просроченный лот остаётся в лимите до возврата предмета.
+Dynamic buyback ranges from 50% to 200% of the base price. Sellers set their own listing prices. Expired listings count toward the limit until reclaimed.
 
 > [!WARNING]
-> В `protection.yml` по умолчанию включена очистка после 11 месяцев отсутствия и 14 дней предупреждения. Для постоянных приватов задайте `cleanup.enabled` равным `false` до запуска на основном мире.
+> Inactive claim cleanup defaults to 11 months plus 14 days of warning. For permanent claims set `cleanup.enabled` to false in protection.yml before deployment.
 
-### Администрирование
+### Administration
 
-- `mayak.use` открывает базовые команды, `mayak.claim` позволяет управлять приватами. Квоты задаются правами вроде `mayak.homes.10`, `mayak.claims.4`, `mayak.lots.20` и `mayak.orders.10`.
-- `mayak.admin` открывает `/admin`, мониторинг и модерацию. Для управления группами отдельно требуется `j2k.admin`. Право обхода защиты `mayak.claim.bypass` выдавайте только доверенным сотрудникам.
-- Для редактирования кнопки выберите в `/admin` «Изменить кнопку», откройте нужное меню за минуту и нажмите Shift + ПКМ. В описании разделяйте строки знаком `|`. Правки сохраняются в `rift.yml` → `buttons`. Товары и подтверждения защищены от редактирования.
-- После изменения YAML выполните `/mayak reload`. Проверить состояние интеграций можно через `/mayak debug`. При смене хранилища заранее сделайте копию данных и отдельно спланируйте перенос записей.
-- Discord выключен по умолчанию. В рабочем `rift.yml` заполните `discord.webhook`, задайте `discord.enabled: true` во вложенной секции и выберите события из `report`, `punishment`, `event`, `status`.
+- Grant `mayak.use` for basic commands and `mayak.claim` for claims. Example quotas include `mayak.homes.10`, `mayak.claims.4`, `mayak.lots.20` and `mayak.orders.10`.
+- Reserve `mayak.admin` and `mayak.claim.bypass` for trusted staff. Group management requires `j2k.admin`.
+- In `/admin` select button editing, open the target menu within one minute and Shift + right-click a static button. Separate description lines with `|`. Overrides are stored under `buttons` in rift.yml.
+- Apply changes with `/mayak reload`. Back up data and plan migration separately when changing storage. Discord is disabled by default. Configure the webhook only on the server.
 
-### Дополнительные зависимости
+Paper supplies Adventure and downloads Jedis 5.2.0 from Maven Central on first startup. SQLite works without Redis or MySQL. Install Vault, PlaceholderAPI or [J2KPerms](https://github.com/twiks228/J2KPerms) for their respective integrations.
 
-Paper предоставляет Adventure. Для Jedis 5.2.0 используется раздел `libraries` в plugin.yml, поэтому при первом запуске серверу нужен доступ к Maven Central. Для базового запуска с SQLite отдельные серверы Redis и MySQL не требуются. Vault и PlaceholderAPI устанавливайте при использовании соответствующих интеграций. Для групп и тегов можно подключить [J2KPerms](https://github.com/twiks228/J2KPerms).
+## Build
 
-## Если что-то пошло не так
+Install a JDK 21 or newer. Check both `java -version` and `javac -version`. The wrapper downloads Maven 3.9.11 and dependencies on the first run. Each project builds independently.
 
-| Симптом | Что проверить |
+```sh
+git clone https://github.com/twiks228/Mayak.git
+cd Mayak
+```
+
+| Platform | Command from the directory containing pom.xml |
 | --- | --- |
-| `release version 21 not supported` | Посмотрите версию Java в выводе `.\mvnw.cmd -v` или `sh ./mvnw -v`. Укажите в JAVA_HOME каталог JDK 21 или новее |
-| Не скачивается зависимость | Проверьте доступ к Maven Central, Spigot, JitPack и ExtendedClip. Повторите сборку с параметром `-U` |
-| Сервер не видит плагин | Проверьте версию Java сервера, отсутствие второго JAR и первую ошибку загрузки в `logs/latest.log` |
-| YAML не применяется | Проверьте рабочую папку, отступы пробелами и повторяющиеся ключи. Для изменения существующей секции объединяйте поля |
+| Windows PowerShell | `.\mvnw.cmd clean package` |
+| macOS / Linux | `sh ./mvnw clean package` |
+| System Maven | `mvn clean package` |
 
-Перед публикацией уберите из логов и конфигураций пароли, адреса вебхуков и данные игроков. В отчёте об ошибке укажите версии Java, Paper и плагина, шаги воспроизведения и фрагмент журнала.
+Output: **`target/Mayak-0.9.0.jar`**. The project compiles against Spigot API 1.21.4 with Java release 21. [GitHub Actions](https://github.com/twiks228/Mayak/actions) also produces build artifacts.
+
+## Troubleshooting
+
+- If Maven reports an unsupported release, check the JDK used by the wrapper with the `-v` option and correct JAVA_HOME.
+- For dependency errors check Maven Central, Spigot, JitPack and ExtendedClip connectivity, then retry with `-U`.
+- For startup errors check the first exception in `logs/latest.log`. Include the server build, plugin version, Java version and reproduction steps in your issue. Remove passwords, webhook URLs and player data before sharing logs.
